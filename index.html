@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 7 Mathematics - Revision LMS | Skilligent Hands Tutors</title>
+    <!-- jsPDF library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a3c5e;
+            --primary-light: #2c5f8a;
+            --accent: #f0a500;
+            --accent-hover: #d49400;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg: #f5f6fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --border: #e0e5ec;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1da851;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a3c5e 0%, #1a4a6e 40%, #1a5c82 100%);
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top:0; z-index:100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap:12px;
+        }
+        .header .logo-area { display: flex; align-items: center; gap:12px; }
+        .header .logo-icon {
+            width:44px; height:44px; background:var(--accent); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-size:22px; font-weight:800; color:#1a3c5e; flex-shrink:0;
+        }
+        .header h1 { font-size:1.2rem; font-weight:700; letter-spacing:-0.3px; line-height:1.2; }
+        .header .subtitle { font-size:0.78rem; opacity:0.85; font-weight:400; }
+        .header .badge {
+            background:var(--accent); color:#1a3c5e; padding:6px 14px; border-radius:20px;
+            font-weight:700; font-size:0.8rem; letter-spacing:0.3px; white-space: nowrap;
+        }
+        .main-container {
+            max-width:900px; margin:0 auto; padding:20px 16px 40px;
+            display:flex; flex-direction:column; gap:20px;
+        }
+        .card {
+            background:var(--card-bg); border-radius:var(--radius); padding:24px;
+            box-shadow:var(--shadow); border:1px solid var(--border); transition:var(--transition);
+        }
+        .card:hover { box-shadow:var(--shadow-lg); }
+        .card-header {
+            font-weight:700; font-size:1.05rem; margin-bottom:14px;
+            display:flex; align-items:center; gap:8px; color:var(--primary);
+        }
+        .card-header .icon {
+            width:32px; height:32px; border-radius:8px; background:#e8f0f8;
+            display:flex; align-items:center; justify-content:center; font-size:16px;
+        }
+        .progress-container { background:#e9ecef; border-radius:20px; height:12px; overflow:hidden; margin:8px 0 16px; }
+        .progress-bar { height:100%; background:linear-gradient(90deg,#2ecc71,#27ae60); border-radius:20px; transition:width 0.5s ease; width:0%; }
+        .progress-text { font-size:0.85rem; color:var(--text-light); text-align:center; font-weight:600; }
+        .btn {
+            display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:30px;
+            font-weight:600; font-size:0.95rem; cursor:pointer; border:none; transition:var(--transition);
+            text-decoration:none; font-family:var(--font); letter-spacing:0.2px;
+        }
+        .btn-primary { background:var(--primary); color:white; }
+        .btn-primary:hover { background:var(--primary-light); transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,60,94,0.3); }
+        .btn-outline { background:white; color:var(--primary); border:2px solid var(--primary); }
+        .btn-outline:hover { background:#f0f4f8; }
+        .btn-accent { background:var(--accent); color:#1a3c5e; font-weight:700; }
+        .btn-accent:hover { background:var(--accent-hover); transform:translateY(-1px); }
+        .btn:disabled { opacity:0.5; cursor:not-allowed; pointer-events:none; }
+        .whatsapp-btn {
+            display:inline-flex; align-items:center; background-color:var(--whatsapp-green); color:white;
+            font-family:var(--font); font-size:16px; font-weight:600; padding:14px 28px; border-radius:40px;
+            text-decoration:none; gap:10px; transition:background 0.2s ease, transform 0.2s ease;
+            border:none; cursor:pointer; box-shadow:0 4px 16px rgba(37,211,102,0.35); letter-spacing:0.2px;
+        }
+        .whatsapp-btn:hover { background-color:var(--whatsapp-hover); transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,0.45); }
+        .whatsapp-icon { width:22px; height:22px; }
+        .hidden { display:none !important; }
+        .question-block { animation: fadeSlideIn 0.4s ease; }
+        @keyframes fadeSlideIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+        .question-number { font-weight:700; color:var(--accent); font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+        .question-text { font-size:1.1rem; font-weight:600; margin-bottom:16px; color:var(--text); }
+        .options-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+        .option-item {
+            display:flex; align-items:center; gap:12px; padding:14px 18px; border:2px solid var(--border);
+            border-radius:var(--radius-sm); cursor:pointer; transition:var(--transition); font-weight:500; background:#fafbfc;
+        }
+        .option-item:hover { border-color:var(--primary-light); background:#f0f6fb; }
+        .option-item.selected { border-color:var(--primary); background:#e3edf7; font-weight:700; }
+        .option-item.correct-flash { border-color:var(--success)!important; background:#d4f5e3!important; animation:pulse 0.5s ease; }
+        .option-item.wrong-flash { border-color:var(--danger)!important; background:#fde8e8!important; animation:shake 0.5s ease; }
+        .option-letter {
+            width:36px; height:36px; border-radius:50%; background:#e8f0f8; display:flex; align-items:center;
+            justify-content:center; font-weight:700; flex-shrink:0; font-size:0.9rem; color:var(--primary);
+        }
+        @keyframes pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.02); } }
+        @keyframes shake { 0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-6px); } 50%{ transform:translateX(6px); } 75%{ transform:translateX(-4px); } }
+        .feedback-inline { padding:12px 16px; border-radius:var(--radius-sm); margin-top:12px; font-weight:600; font-size:0.9rem; display:none; }
+        .feedback-inline.show { display:block; animation:fadeSlideIn 0.3s ease; }
+        .feedback-inline.correct { background:#d4f5e3; color:#1a7a3a; border:1px solid #a3e6c1; }
+        .feedback-inline.wrong { background:#fde8e8; color:#b71c1c; border:1px solid #f5b8b8; }
+        .modal-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);
+            z-index:200; display:flex; align-items:center; justify-content:center; animation:fadeIn 0.3s ease; padding:16px;
+        }
+        .modal-overlay.hidden { display:none; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        .modal {
+            background:white; border-radius:var(--radius); padding:28px 24px; max-width:600px; width:100%;
+            max-height:80vh; overflow-y:auto; box-shadow:var(--shadow-lg); animation:slideUp 0.35s ease;
+        }
+        @keyframes slideUp { from{transform:translateY(40px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+        .modal h3 { color:var(--danger); margin-bottom:8px; font-size:1.1rem; display:flex; align-items:center; gap:8px; }
+        .modal .revision-content { background:#fffdf5; border-left:4px solid var(--accent); padding:16px; border-radius:0 var(--radius-sm) var(--radius-sm) 0; margin:14px 0; font-size:0.95rem; line-height:1.7; }
+        .modal .revision-content strong { color:var(--primary); }
+        .accordion { border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; margin:8px 0; }
+        .accordion-header { padding:16px 20px; background:#fafbfc; cursor:pointer; font-weight:700; display:flex; justify-content:space-between; align-items:center; transition:var(--transition); font-size:0.95rem; color:var(--primary); user-select:none; }
+        .accordion-header:hover { background:#f0f4f8; }
+        .accordion-header .arrow { transition:var(--transition); font-size:1.2rem; }
+        .accordion-header.open .arrow { transform:rotate(180deg); }
+        .accordion-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.4s ease; padding:0 20px; background:white; }
+        .accordion-body.open { max-height:2000px; padding:16px 20px; }
+        .accordion-body ul { padding-left:20px; }
+        .accordion-body li { margin-bottom:6px; font-size:0.9rem; color:var(--text-light); }
+        .completion-message { text-align:center; font-size:1.2rem; font-weight:700; color:var(--primary); margin:16px 0; }
+        @media (max-width:600px) {
+            .header { padding:12px 14px; gap:8px; }
+            .header h1 { font-size:1rem; }
+            .card { padding:16px; }
+            .btn { padding:10px 18px; font-size:0.88rem; }
+            .whatsapp-btn { padding:12px 20px; font-size:14px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-area">
+            <div class="logo-icon">SH</div>
+            <div><h1>Skilligent Hands Tutors</h1><div class="subtitle">Year 7 Mathematics • Christmas Term Revision</div></div>
+        </div>
+        <span class="badge">📚 Revision LMS</span>
+    </header>
+
+    <div class="main-container" id="mainContainer">
+        <!-- Welcome Card -->
+        <div class="card" id="welcomeCard">
+            <div class="card-header"><span class="icon">👋</span> Welcome to Your Personalized Revision</div>
+            <p style="margin-bottom:10px;color:var(--text-light);">
+                This adaptive quiz covers all <strong>8 weeks</strong> of your Christmas Term Mathematics syllabus.
+                Questions get <strong>harder as you succeed</strong>. If you miss a question, you'll review the concept and then answer a <strong>different, similar question</strong>.
+            </p>
+            <p style="color:var(--text-light);margin-bottom:16px;">
+                📖 Browse the <strong>Revision Notes</strong> below, then click <strong>"Start Quiz"</strong>. Your results will be sent privately to your tutor via WhatsApp.
+            </p>
+            <button class="btn btn-accent" id="btnStartQuiz" onclick="startQuiz()">🚀 Start Quiz Now</button>
+            <button class="btn btn-outline" style="margin-left:8px;" onclick="scrollToRevision()">📖 Browse Revision Notes</button>
+        </div>
+
+        <!-- Progress Card (hidden until start) -->
+        <div class="card hidden" id="progressCard">
+            <div class="card-header"><span class="icon">📊</span> Your Progress</div>
+            <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+            <p class="progress-text" id="progressText">Question 0 of 18 attempted</p>
+            <p style="font-size:0.8rem;color:var(--text-light);" id="streakIndicator"></p>
+        </div>
+
+        <!-- Quiz Card (hidden until start) -->
+        <div class="card hidden" id="quizCard">
+            <div class="question-block" id="questionBlock">
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+                <ul class="options-list" id="optionsList"></ul>
+                <div class="feedback-inline" id="feedbackInline"></div>
+                <button class="btn btn-primary" id="btnNextQuestion" style="margin-top:14px;display:none;" onclick="nextQuestion()">▶ Next Question</button>
+            </div>
+        </div>
+
+        <!-- Completion Card (shown after all questions, results hidden) -->
+        <div class="card hidden" id="completionCard">
+            <div class="card-header"><span class="icon">✅</span> Revision Complete!</div>
+            <div class="completion-message">🎉 Great job completing the revision!<br>Your detailed results are ready.</div>
+            <p style="text-align:center;color:var(--text-light);margin-bottom:20px;">
+                Click below to send your results to your tutor on WhatsApp. You can also download a PDF report.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center;">
+                <a href="#" class="whatsapp-btn" id="whatsappSubmitBtn" target="_blank" rel="noopener noreferrer" onclick="sendToWhatsApp()">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.6 6.3A11.5 11.5 0 0 0 12 4a11.5 11.5 0 0 0-8.3 19.2L2 22l1.7-1.7A11.5 11.5 0 1 0 17.6 6.3zM12 20.7a9 9 0 0 1-4.6-1.2l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12 20.7z"/><path d="M16.2 14c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.9c-.1.1-.2.1-.4 0-.8-.3-1.5-.7-2-1.3-.1-.2-.1-.3.1-.5.1-.1.2-.3.3-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.2-.6-1.6-.1-.3-.2-.2-.3-.2h-.3c-.1 0-.3.1-.5.2-.5.5-.8 1.2-.7 2 .1.9.7 1.7 1.5 2.3.6.5 1.4.9 2.2 1.1.2 0 .4.1.6.1.6 0 1.1-.2 1.5-.6.2-.2.3-.4.4-.7.1-.3 0-.6-.2-.7z"/></svg>
+                    📱 Send Results to WhatsApp
+                </a>
+                <button class="btn btn-outline" id="btnDownloadPDF" onclick="downloadPDFReport()">📄 Download PDF Report</button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-light);margin-top:16px;text-align:center;">
+                📞 <a href="https://wa.me/2348039402346" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Chat with us on WhatsApp</a>
+            </p>
+            <button class="btn btn-outline" style="margin:20px auto 0; display:block;" onclick="restartQuiz()">🔄 Retake Quiz</button>
+        </div>
+
+        <!-- Revision Notes Accordion -->
+        <div class="card" id="revisionNotesCard">
+            <div class="card-header"><span class="icon">📝</span> Revision Notes — All Topics</div>
+            <p style="color:var(--text-light);margin-bottom:12px;font-size:0.9rem;">Click any topic to expand.</p>
+            <div id="accordionContainer"></div>
+        </div>
+    </div>
+
+    <!-- Revision Modal -->
+    <div class="modal-overlay hidden" id="revisionModalOverlay">
+        <div class="modal" id="revisionModal">
+            <h3>🔍 Let's Review This Concept</h3>
+            <p style="color:var(--text-light);font-size:0.9rem;">You missed this question. Review the concept below, then you'll get a <strong>new, similar question</strong>.</p>
+            <div class="revision-content" id="revisionModalContent"></div>
+            <button class="btn btn-accent btn-close-revision" onclick="closeRevisionModal()">✅ I've Reviewed — Try New Question</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        // ==================== REVISION DATA ====================
+        const revisionData = {
+            week1: { title:'Week 1: Development of Number Systems', content:`<strong>Counting & Grouping:</strong> Numbers can be grouped in tens, twenties, etc.<br><strong>Roman Numerals:</strong> I=1, V=5, X=10, L=50, C=100, D=500, M=1000. Add when smaller follows larger (VI=6). Subtract when smaller precedes larger (IV=4).<br><strong>Place Value:</strong> Each digit has a place value: units, tens, hundreds, thousands. Example: In 3,745, the 3 is 3,000.`, keyPoints:['Count in any grouping by repeatedly adding the group size.','Roman numerals use addition and subtraction rules.','Place value tells the worth of each digit based on position.'] },
+            week2: { title:'Week 2: Factors, Multiples & Primes', content:`<strong>Prime Numbers:</strong> Exactly 2 factors. Primes under 30: 2,3,5,7,11,13,17,19,23,29. (1 is NOT prime).<br><strong>Factors:</strong> Numbers that divide exactly. Use factor trees for prime factors (e.g., 24=2³×3).<br><strong>HCF:</strong> Largest common factor.<br><strong>LCM:</strong> Smallest common multiple.`, keyPoints:['Prime = exactly 2 factors.','Factor trees break numbers into prime factors.','HCF: list factors, pick largest common.','LCM: list multiples, pick smallest common.'] },
+            week3: { title:'Week 3: Directed Numbers & Use of Symbols', content:`<strong>Number Line:</strong> Negative numbers left of zero.<br><strong>Rules:</strong> Add positive → move right; Add negative → move left; Subtract positive → move left; Subtract negative → move right (double negative).<br><strong>Open Sentences:</strong> Use inverse operations (x+3=7 → x=4).`, keyPoints:['Subtracting a negative = adding a positive.','Use inverse operations to solve open sentences.','Think of the number line for negatives.'] },
+            week4: { title:'Week 4: Algebraic Simplification', content:`<strong>Coefficient:</strong> Number in front of a variable.<br><strong>Like Terms:</strong> Same variable and power. Example: 3x and 7x are like; 5x and 5x² are NOT.<br><strong>Simplify:</strong> Add/subtract coefficients: 3x+5x=8x; 4a+3b−a+2b=3a+5b.`, keyPoints:['Only like terms can be combined.','Add/subtract coefficients, keep the variable.','Group like terms before simplifying.'] },
+            week5: { title:'Week 5: Plane Shapes', content:`<strong>Squares:</strong> 4 equal sides, 4 right angles.<br><strong>Rectangles:</strong> Opposite sides equal, 4 right angles.<br><strong>Triangles:</strong> Equilateral (all sides equal), Isosceles (2 equal sides), Scalene (no equal sides), Right-angled (one 90°).<br><strong>Polygons:</strong> Pentagon=5, Hexagon=6, Octagon=8.<br><strong>Circle:</strong> d=2r.`, keyPoints:['Know properties of squares, rectangles, triangles.','Polygon names from Greek prefixes.','Diameter = 2 × radius.'] },
+            week6: { title:'Week 6: Solids', content:`<strong>Cube:</strong> 6 faces, 12 edges, 8 vertices.<br><strong>Cuboid:</strong> 6 faces, 12 edges, 8 vertices.<br><strong>Square Pyramid:</strong> 5 faces, 8 edges, 5 vertices.<br><strong>Sphere:</strong> 1 face, 0 edges, 0 vertices.<br><strong>Nets:</strong> 2D patterns that fold into 3D shapes.`, keyPoints:['Cube and cuboid both have 6 faces, 12 edges, 8 vertices.','Sphere has no edges or vertices.','A net must fold perfectly into the 3D shape.'] },
+            week7: { title:'Week 7: Angles', content:`<strong>Full turn</strong>=360°, Half=180°, Quarter=90°.<br><strong>Types:</strong> Acute (0°<angle<90°), Right (90°), Obtuse (90°<angle<180°), Straight (180°), Reflex (180°<angle<360°).<br><strong>Measuring:</strong> Use protractor.`, keyPoints:['Acute < 90°, Right = 90°, Obtuse between 90° and 180°.','Use protractor: midpoint at vertex, align baseline.'] },
+            week8: { title:'Week 8: Fractions & Percentages', content:`<strong>Fraction Types:</strong> Proper, improper, mixed.<br><strong>Equivalent Fractions:</strong> Multiply/divide top and bottom by same number.<br><strong>Operations:</strong> Add/Subtract with common denominator; Multiply numerators & denominators; Divide by multiplying by reciprocal.<br><strong>Percentages:</strong> Out of 100. To find %: (%/100)×quantity.`, keyPoints:['Find common denominator before adding/subtracting.','To divide fractions, multiply by reciprocal.','Percentage means per hundred.'] }
+        };
+
+        // ==================== QUESTION BANK (Original) ====================
+        const originalQuestions = [
+            { id:'w1q1', week:'Week 1', topic:'Number Systems', difficulty:1, question:'Count in twenties: What comes after 40 in 20, 40, ___?', options:['50','55','60','80'], correctIndex:2, explanation:'Counting in twenties: 20,40,60,80...', revisionKey:'week1' },
+            { id:'w1q2', week:'Week 1', topic:'Number Systems', difficulty:2, question:'Write 94 in Roman numerals.', options:['LXXXXIV','XCIV','XCV','LXLIV'], correctIndex:1, explanation:'94 = 90+4 = XC+IV = XCIV.', revisionKey:'week1' },
+            { id:'w1q3', week:'Week 1', topic:'Number Systems', difficulty:3, question:'What is the place value of 6 in 56,382?', options:['6','60','600','6,000'], correctIndex:3, explanation:'6 is in the thousands place → 6,000.', revisionKey:'week1' },
+            { id:'w2q1', week:'Week 2', topic:'Factors & Primes', difficulty:1, question:'Which is prime?', options:['15','21','23','27'], correctIndex:2, explanation:'23 has only factors 1 and 23.', revisionKey:'week2' },
+            { id:'w2q2', week:'Week 2', topic:'Factors & Primes', difficulty:2, question:'Find HCF of 28 and 42.', options:['7','14','6','28'], correctIndex:1, explanation:'Factors of 28:1,2,4,7,14,28; of 42:1,2,3,6,7,14,21,42. HCF=14.', revisionKey:'week2' },
+            { id:'w2q3', week:'Week 2', topic:'Factors & Primes', difficulty:3, question:'Find LCM of 12 and 18.', options:['24','30','36','72'], correctIndex:2, explanation:'Multiples of 12:12,24,36,48; of 18:18,36. LCM=36.', revisionKey:'week2' },
+            { id:'w3q1', week:'Week 3', topic:'Directed Numbers', difficulty:1, question:'7 + (−4) = ?', options:['11','3','−3','−11'], correctIndex:1, explanation:'Adding a negative is subtracting: 7−4=3.', revisionKey:'week3' },
+            { id:'w3q2', week:'Week 3', topic:'Directed Numbers', difficulty:2, question:'−5 − (−1) = ?', options:['−6','−4','4','6'], correctIndex:1, explanation:'Subtracting negative = adding positive: −5+1=−4.', revisionKey:'week3' },
+            { id:'w3q3', week:'Week 3', topic:'Directed Numbers', difficulty:3, question:'Which is colder: −7°C or −3°C?', options:['−3°C','−7°C','Same','Cannot tell'], correctIndex:1, explanation:'−7 is further left on number line, so colder.', revisionKey:'week3' },
+            { id:'w4q1', week:'Week 4', topic:'Algebraic Simplification', difficulty:1, question:'Simplify: 8p + 2p', options:['10p','8p+2p','10','16p'], correctIndex:0, explanation:'8p+2p = (8+2)p = 10p.', revisionKey:'week4' },
+            { id:'w4q2', week:'Week 4', topic:'Algebraic Simplification', difficulty:2, question:'Simplify: 4r + 2s − r + 3s', options:['3r+5s','5r+5s','4r+5s−r','3r+2s+3s'], correctIndex:0, explanation:'(4r−r)+(2s+3s)=3r+5s.', revisionKey:'week4' },
+            { id:'w4q3', week:'Week 4', topic:'Algebraic Simplification', difficulty:3, question:'Expression for "Four times a number, minus 8"?', options:['4−8x','4x−8','8−4x','x⁴−8'], correctIndex:1, explanation:'4x − 8.', revisionKey:'week4' },
+            { id:'w5q1', week:'Week 5', topic:'Plane Shapes', difficulty:1, question:'How many sides has a hexagon?', options:['5','6','7','8'], correctIndex:1, explanation:'Hexagon = 6 sides.', revisionKey:'week5' },
+            { id:'w5q2', week:'Week 5', topic:'Plane Shapes', difficulty:2, question:'Radius=5cm, find diameter.', options:['2.5cm','5cm','10cm','25cm'], correctIndex:2, explanation:'d=2r=10cm.', revisionKey:'week5' },
+            { id:'w5q3', week:'Week 5', topic:'Plane Shapes', difficulty:3, question:'Triangle with all angles < 90° is called?', options:['Right-angled','Obtuse','Acute','Reflex'], correctIndex:2, explanation:'Acute triangle.', revisionKey:'week5' },
+            { id:'w6q1', week:'Week 6', topic:'Solids', difficulty:1, question:'How many edges does a cube have?', options:['6','8','10','12'], correctIndex:3, explanation:'Cube: 12 edges.', revisionKey:'week6' },
+            { id:'w6q2', week:'Week 6', topic:'Solids', difficulty:2, question:'Which solid has NO vertices?', options:['Cube','Square pyramid','Sphere','Cuboid'], correctIndex:2, explanation:'Sphere has 0 vertices.', revisionKey:'week6' },
+            { id:'w7q1', week:'Week 7', topic:'Angles', difficulty:1, question:'An angle of 120° is:', options:['Acute','Right angle','Obtuse','Reflex'], correctIndex:2, explanation:'Between 90° and 180° → obtuse.', revisionKey:'week7' },
+            { id:'w7q2', week:'Week 7', topic:'Angles', difficulty:2, question:'Quarter turn = ?', options:['45°','60°','90°','180°'], correctIndex:2, explanation:'360°/4 = 90°.', revisionKey:'week7' },
+            { id:'w8q1', week:'Week 8', topic:'Fractions & Percentages', difficulty:1, question:'Which fraction equals 2/3?', options:['3/4','4/6','5/8','6/10'], correctIndex:1, explanation:'2/3 = 4/6 (multiply by 2).', revisionKey:'week8' },
+            { id:'w8q2', week:'Week 8', topic:'Fractions & Percentages', difficulty:2, question:'1/3 + 1/2 = ?', options:['2/5','1/6','5/6','2/6'], correctIndex:2, explanation:'Common denominator 6: 2/6+3/6=5/6.', revisionKey:'week8' },
+            { id:'w8q3', week:'Week 8', topic:'Fractions & Percentages', difficulty:3, question:'45% of 600 students are girls. How many girls?', options:['225','270','300','330'], correctIndex:1, explanation:'(45/100)×600=270.', revisionKey:'week8' }
+        ];
+
+        // ==================== ALTERNATIVE QUESTIONS (for failed retry) ====================
+        const alternativeQuestions = {
+            w1q1: { id:'w1q1_alt', week:'Week 1', topic:'Number Systems', difficulty:1, question:'Count in twenties: 20, 40, 60, ___ ?', options:['70','80','90','100'], correctIndex:1, explanation:'Continue adding 20: 60+20=80.', revisionKey:'week1' },
+            w1q2: { id:'w1q2_alt', week:'Week 1', topic:'Number Systems', difficulty:2, question:'Write 47 in Roman numerals.', options:['XLVII','VLII','XXXXVII','XLV'], correctIndex:0, explanation:'47 = 40+7 = XL+VII = XLVII.', revisionKey:'week1' },
+            w1q3: { id:'w1q3_alt', week:'Week 1', topic:'Number Systems', difficulty:3, question:'In 4,508, what is the place value of 5?', options:['5','50','500','5,000'], correctIndex:2, explanation:'5 is in the hundreds place → 500.', revisionKey:'week1' },
+            w2q1: { id:'w2q1_alt', week:'Week 2', topic:'Factors & Primes', difficulty:1, question:'Which of these is a prime number?', options:['9','13','21','25'], correctIndex:1, explanation:'13 is prime (only factors 1 and 13).', revisionKey:'week2' },
+            w2q2: { id:'w2q2_alt', week:'Week 2', topic:'Factors & Primes', difficulty:2, question:'Find HCF of 18 and 30.', options:['3','6','9','15'], correctIndex:1, explanation:'Factors: 18(1,2,3,6,9,18); 30(1,2,3,5,6,10,15,30). HCF=6.', revisionKey:'week2' },
+            w2q3: { id:'w2q3_alt', week:'Week 2', topic:'Factors & Primes', difficulty:3, question:'Find LCM of 8 and 12.', options:['16','24','36','48'], correctIndex:1, explanation:'Multiples: 8(8,16,24,32); 12(12,24,36). LCM=24.', revisionKey:'week2' },
+            w3q1: { id:'w3q1_alt', week:'Week 3', topic:'Directed Numbers', difficulty:1, question:'5 + (−9) = ?', options:['14','4','−4','−14'], correctIndex:2, explanation:'5−9 = −4.', revisionKey:'week3' },
+            w3q2: { id:'w3q2_alt', week:'Week 3', topic:'Directed Numbers', difficulty:2, question:'−3 − (−6) = ?', options:['−9','−3','3','9'], correctIndex:2, explanation:'−3+6=3.', revisionKey:'week3' },
+            w3q3: { id:'w3q3_alt', week:'Week 3', topic:'Directed Numbers', difficulty:3, question:'Which temperature is warmer: −2°C or −9°C?', options:['−9°C','−2°C','Same','Depends'], correctIndex:1, explanation:'−2 is to the right of −9, so warmer.', revisionKey:'week3' },
+            w4q1: { id:'w4q1_alt', week:'Week 4', topic:'Algebraic Simplification', difficulty:1, question:'Simplify: 6m + 3m', options:['9m','18m','6m+3m','3m'], correctIndex:0, explanation:'6m+3m = 9m.', revisionKey:'week4' },
+            w4q2: { id:'w4q2_alt', week:'Week 4', topic:'Algebraic Simplification', difficulty:2, question:'Simplify: 5x + 2y − 3x + y', options:['2x+3y','8x+3y','2x+y','5x+3y−3x'], correctIndex:0, explanation:'(5x−3x)+(2y+y)=2x+3y.', revisionKey:'week4' },
+            w4q3: { id:'w4q3_alt', week:'Week 4', topic:'Algebraic Simplification', difficulty:3, question:'Expression: "Three times a number, increased by 7"?', options:['3x+7','7x+3','3x−7','x³+7'], correctIndex:0, explanation:'3x + 7.', revisionKey:'week4' },
+            w5q1: { id:'w5q1_alt', week:'Week 5', topic:'Plane Shapes', difficulty:1, question:'How many sides does a pentagon have?', options:['4','5','6','7'], correctIndex:1, explanation:'Pentagon = 5 sides.', revisionKey:'week5' },
+            w5q2: { id:'w5q2_alt', week:'Week 5', topic:'Plane Shapes', difficulty:2, question:'Diameter=14cm, find radius.', options:['7cm','14cm','28cm','3.5cm'], correctIndex:0, explanation:'r = d/2 = 7cm.', revisionKey:'week5' },
+            w5q3: { id:'w5q3_alt', week:'Week 5', topic:'Plane Shapes', difficulty:3, question:'A triangle with one 90° angle is called?', options:['Acute','Obtuse','Right-angled','Equilateral'], correctIndex:2, explanation:'Right-angled triangle has one 90° angle.', revisionKey:'week5' },
+            w6q1: { id:'w6q1_alt', week:'Week 6', topic:'Solids', difficulty:1, question:'How many vertices does a cube have?', options:['4','6','8','12'], correctIndex:2, explanation:'Cube: 8 vertices.', revisionKey:'week6' },
+            w6q2: { id:'w6q2_alt', week:'Week 6', topic:'Solids', difficulty:2, question:'Which solid has 0 edges?', options:['Cylinder','Cube','Sphere','Cone'], correctIndex:2, explanation:'Sphere has 0 edges.', revisionKey:'week6' },
+            w7q1: { id:'w7q1_alt', week:'Week 7', topic:'Angles', difficulty:1, question:'An angle of 45° is:', options:['Acute','Right','Obtuse','Reflex'], correctIndex:0, explanation:'Less than 90° → acute.', revisionKey:'week7' },
+            w7q2: { id:'w7q2_alt', week:'Week 7', topic:'Angles', difficulty:2, question:'Half turn equals how many degrees?', options:['90°','180°','270°','360°'], correctIndex:1, explanation:'Half of 360° = 180°.', revisionKey:'week7' },
+            w8q1: { id:'w8q1_alt', week:'Week 8', topic:'Fractions & Percentages', difficulty:1, question:'Which is equivalent to 3/4?', options:['6/8','4/6','5/8','7/10'], correctIndex:0, explanation:'Multiply by 2: 3/4 = 6/8.', revisionKey:'week8' },
+            w8q2: { id:'w8q2_alt', week:'Week 8', topic:'Fractions & Percentages', difficulty:2, question:'2/5 + 1/10 = ?', options:['3/15','1/2','3/10','5/10'], correctIndex:1, explanation:'2/5=4/10, so 4/10+1/10=5/10=1/2.', revisionKey:'week8' },
+            w8q3: { id:'w8q3_alt', week:'Week 8', topic:'Fractions & Percentages', difficulty:3, question:'30% of 250 = ?', options:['50','75','80','100'], correctIndex:1, explanation:'(30/100)×250 = 75.', revisionKey:'week8' }
+        };
+
+        // ==================== STATE ====================
+        const state = {
+            quizStarted: false,
+            questionSequence: [],          // original questions in order
+            currentIndex: 0,
+            answers: {},                  // keyed by original question id
+            overrideQuestion: null,       // if set, show alternative instead of original
+            awaitingRetry: false,
+            retryOriginalId: null,
+            selectedOption: null,
+            answerLocked: false,
+            correctStreak: 0,
+            incorrectStreak: 0,
+            allAttempted: false,
+            results: null
+        };
+
+        // ==================== DOM REFS ====================
+        const $ = (s) => document.querySelector(s);
+        const welcomeCard = $('#welcomeCard');
+        const progressCard = $('#progressCard');
+        const quizCard = $('#quizCard');
+        const completionCard = $('#completionCard');
+        const progressBar = $('#progressBar');
+        const progressText = $('#progressText');
+        const streakIndicator = $('#streakIndicator');
+        const questionNumber = $('#questionNumber');
+        const questionText = $('#questionText');
+        const optionsList = $('#optionsList');
+        const feedbackInline = $('#feedbackInline');
+        const btnNextQuestion = $('#btnNextQuestion');
+        const revisionModalOverlay = $('#revisionModalOverlay');
+        const revisionModalContent = $('#revisionModalContent');
+        const whatsappSubmitBtn = $('#whatsappSubmitBtn');
+        const accordionContainer = $('#accordionContainer');
+
+        // ==================== BUILD ACCORDION ====================
+        function buildAccordion() {
+            let html = '';
+            Object.keys(revisionData).forEach((key,i) => {
+                const d = revisionData[key];
+                html += `<div class="accordion"><div class="accordion-header" onclick="toggleAccordion(this)" data-target="acc-body-${i}"><span>📘 ${d.title}</span><span class="arrow">▼</span></div><div class="accordion-body" id="acc-body-${i}"><p>${d.content}</p><p><strong>Key Points:</strong></p><ul>${d.keyPoints.map(k=>`<li>${k}</li>`).join('')}</ul></div></div>`;
+            });
+            accordionContainer.innerHTML = html;
+        }
+        window.toggleAccordion = function(header) {
+            const body = document.getElementById(header.getAttribute('data-target'));
+            const isOpen = body.classList.contains('open');
+            document.querySelectorAll('.accordion-body').forEach(b=>b.classList.remove('open'));
+            document.querySelectorAll('.accordion-header').forEach(h=>h.classList.remove('open'));
+            if(!isOpen){ body.classList.add('open'); header.classList.add('open'); }
+        };
+
+        // ==================== QUIZ SETUP ====================
+        function buildSequence() {
+            const topics = ['Number Systems','Factors & Primes','Directed Numbers','Algebraic Simplification','Plane Shapes','Solids','Angles','Fractions & Percentages'];
+            let seq = [];
+            topics.forEach(topic => {
+                const qs = originalQuestions.filter(q=>q.topic===topic).sort((a,b)=>a.difficulty-b.difficulty);
+                seq = seq.concat(qs);
+            });
+            state.questionSequence = seq;
+            state.answers = {};
+            seq.forEach(q => {
+                state.answers[q.id] = { questionId:q.id, topic:q.topic, week:q.week, difficulty:q.difficulty, firstAttemptCorrect:null, retried:false, finalCorrect:null, attempts:0 };
+            });
+            state.currentIndex = 0;
+            state.overrideQuestion = null;
+            state.awaitingRetry = false;
+            state.allAttempted = false;
+            state.results = null;
+            state.selectedOption = null;
+            state.answerLocked = false;
+        }
+
+        window.startQuiz = function() {
+            state.quizStarted = true;
+            buildSequence();
+            welcomeCard.classList.add('hidden');
+            progressCard.classList.remove('hidden');
+            quizCard.classList.remove('hidden');
+            completionCard.classList.add('hidden');
+            updateProgressUI();
+            renderQuestion();
+            quizCard.scrollIntoView({behavior:'smooth',block:'center'});
+        };
+
+        function getCurrentQuestion() {
+            return state.overrideQuestion || state.questionSequence[state.currentIndex];
+        }
+
+        function renderQuestion() {
+            const q = getCurrentQuestion();
+            if (!q) { finishQuiz(); return; }
+            state.selectedOption = null; state.answerLocked = false;
+            questionNumber.textContent = `${q.week} • ${q.topic} • Difficulty: ${'⭐'.repeat(q.difficulty)}${state.overrideQuestion ? ' (Retry)' : ''}`;
+            questionText.textContent = q.question;
+            optionsList.innerHTML = '';
+            feedbackInline.classList.remove('show','correct','wrong');
+            btnNextQuestion.style.display = 'none';
+            const letters = ['A','B','C','D'];
+            q.options.forEach((opt,i)=>{
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.innerHTML = `<span class="option-letter">${letters[i]}</span> ${opt}`;
+                li.addEventListener('click',()=>selectOption(i,li));
+                optionsList.appendChild(li);
+            });
+            const block = $('#questionBlock');
+            block.classList.remove('question-block'); void block.offsetWidth; block.classList.add('question-block');
+            updateProgressUI();
+        }
+
+        function selectOption(index, li) {
+            if(state.answerLocked) return;
+            state.selectedOption = index;
+            document.querySelectorAll('.option-item').forEach(el=>el.classList.remove('selected'));
+            li.classList.add('selected');
+            submitAnswer();
+        }
+
+        function submitAnswer() {
+            if(state.answerLocked || state.selectedOption===null) return;
+            state.answerLocked = true;
+            const q = getCurrentQuestion();
+            const isCorrect = state.selectedOption === q.correctIndex;
+            const originalId = state.overrideQuestion ? state.retryOriginalId : q.id;
+            const answerData = state.answers[originalId];
+            if(!answerData) return;
+
+            if(!state.overrideQuestion) {
+                // first attempt on original
+                answerData.firstAttemptCorrect = isCorrect;
+                answerData.attempts = 1;
+                if(!isCorrect) {
+                    answerData.retried = true;
+                } else {
+                    answerData.finalCorrect = true;
+                }
+            } else {
+                // retry attempt (alternative question)
+                answerData.attempts = 2;
+                answerData.finalCorrect = isCorrect;
+            }
+
+            // Visual feedback
+            document.querySelectorAll('.option-item').forEach((el,i)=>{
+                if(i===q.correctIndex) el.classList.add('correct-flash');
+                if(i===state.selectedOption && !isCorrect) el.classList.add('wrong-flash');
+            });
+
+            feedbackInline.classList.add('show');
+            if(isCorrect) {
+                feedbackInline.classList.add('correct'); feedbackInline.classList.remove('wrong');
+                feedbackInline.textContent = '✅ Correct! ' + q.explanation;
+                state.correctStreak++; state.incorrectStreak=0;
+                if(state.overrideQuestion) {
+                    btnNextQuestion.style.display = 'inline-flex';
+                    btnNextQuestion.textContent = '▶ Next Question';
+                    state.awaitingRetry = false;
+                } else {
+                    btnNextQuestion.style.display = 'inline-flex';
+                    btnNextQuestion.textContent = '▶ Next Question';
+                }
+            } else {
+                feedbackInline.classList.add('wrong'); feedbackInline.classList.remove('correct');
+                feedbackInline.textContent = '❌ Incorrect. Review the concept, then try a similar question.';
+                state.incorrectStreak++; state.correctStreak=0;
+                if(!state.overrideQuestion) {
+                    // first wrong on original -> show revision then alternative
+                    state.awaitingRetry = true;
+                    state.retryOriginalId = q.id;
+                    setTimeout(()=>showRevisionModal(q), 500);
+                } else {
+                    // already on alternative, still wrong -> move on
+                    btnNextQuestion.style.display = 'inline-flex';
+                    btnNextQuestion.textContent = '▶ Next Question';
+                    state.awaitingRetry = false;
+                    feedbackInline.textContent = '⚠️ Reviewed but still incorrect. ' + q.explanation;
+                }
+            }
+            updateProgressUI();
+            updateStreakIndicator();
+        }
+
+        window.nextQuestion = function() {
+            if(state.overrideQuestion) {
+                state.overrideQuestion = null;
+                state.retryOriginalId = null;
+            }
+            state.currentIndex++;
+            state.selectedOption = null;
+            state.answerLocked = false;
+            state.awaitingRetry = false;
+            if(state.currentIndex >= state.questionSequence.length) {
+                finishQuiz();
+            } else {
+                renderQuestion();
+                quizCard.scrollIntoView({behavior:'smooth',block:'center'});
+            }
+        };
+
+        function showRevisionModal(question) {
+            const data = revisionData[question.revisionKey];
+            if(data) {
+                revisionModalContent.innerHTML = `
+                <p style="font-weight:700;color:var(--primary);">📘 ${data.title}</p>
+                <p>${data.content}</p>
+                <p><strong>Key Points:</strong></p><ul>${data.keyPoints.map(k=>`<li>${k}</li>`).join('')}</ul>
+                <p style="color:var(--danger);margin-top:8px;">You were asked: <em>"${question.question}"</em> — correct answer: <strong>${question.options[question.correctIndex]}</strong></p>
+                `;
+            }
+            revisionModalOverlay.classList.remove('hidden');
+        }
+
+        window.closeRevisionModal = function() {
+            revisionModalOverlay.classList.add('hidden');
+            const originalId = state.retryOriginalId;
+            if(!originalId) return;
+            const alt = alternativeQuestions[originalId];
+            if(alt) {
+                state.overrideQuestion = alt;
+                state.selectedOption = null;
+                state.answerLocked = false;
+                renderQuestion();
+                quizCard.scrollIntoView({behavior:'smooth',block:'center'});
+            } else {
+                // fallback: just retry same
+                state.overrideQuestion = state.questionSequence[state.currentIndex];
+                renderQuestion();
+            }
+        };
+
+        function updateProgressUI() {
+            const total = state.questionSequence.length;
+            let completed = 0;
+            Object.values(state.answers).forEach(a => {
+                if(a.finalCorrect !== null || (a.firstAttemptCorrect===true && !a.retried)) completed++;
+                else if(a.retried && a.attempts>=2) completed++;
+            });
+            const pct = Math.round((completed/total)*100);
+            progressBar.style.width = pct+'%';
+            progressText.textContent = `Question ${Math.min(completed+1,total)} of ${total} • ${completed} completed`;
+        }
+        function updateStreakIndicator() {
+            streakIndicator.textContent = state.correctStreak>=3 ? '🔥 Great streak!' : state.incorrectStreak>=2 ? '💪 Keep trying!' : '';
+        }
+
+        function finishQuiz() {
+            state.allAttempted = true;
+            computeResults();
+            quizCard.classList.add('hidden');
+            progressCard.classList.add('hidden');
+            completionCard.classList.remove('hidden');
+            updateWhatsAppLink();
+            completionCard.scrollIntoView({behavior:'smooth',block:'center'});
+            progressBar.style.width='100%';
+            progressText.textContent='All questions attempted!';
+        }
+
+        function computeResults() {
+            const results = { overall:{total:0,correct:0,percentage:0}, topics:{}, strengths:[], weaknesses:[], recommendations:[] };
+            const topicMap = {};
+            Object.values(state.answers).forEach(a => {
+                if(!topicMap[a.topic]) topicMap[a.topic] = {total:0,correct:0};
+                topicMap[a.topic].total++;
+                const ok = a.finalCorrect !== null ? a.finalCorrect : a.firstAttemptCorrect;
+                if(ok===true) topicMap[a.topic].correct++;
+            });
+            results.topics = topicMap;
+            let grandTotal=0, grandCorrect=0;
+            Object.entries(topicMap).forEach(([topic,data])=>{
+                grandTotal+=data.total; grandCorrect+=data.correct;
+                const pct = Math.round((data.correct/data.total)*100);
+                data.percentage = pct;
+                if(pct>=70) results.strengths.push({topic,pct});
+                if(pct<50) results.weaknesses.push({topic,pct});
+            });
+            results.overall.total=grandTotal; results.overall.correct=grandCorrect;
+            results.overall.percentage = grandTotal>0 ? Math.round((grandCorrect/grandTotal)*100) : 0;
+            const recMap = {
+                'Number Systems':'Practice place value and Roman numerals.','Factors & Primes':'Review factor trees and HCF/LCM.',
+                'Directed Numbers':'Use number line exercises.','Algebraic Simplification':'Focus on like terms.',
+                'Plane Shapes':'Draw and label shapes.','Solids':'Use 3D models.','Angles':'Practice with protractor.','Fractions & Percentages':'Work on all operations.'
+            };
+            results.weaknesses.forEach(w=> results.recommendations.push({topic:w.topic, rec:recMap[w.topic]||'Review this topic.'}));
+            if(results.overall.percentage>=80) results.recommendations.push({topic:'Overall',rec:'Excellent! Challenge yourself further.'});
+            state.results = results;
+        }
+
+        function updateWhatsAppLink() {
+            const r = state.results; if(!r) return;
+            let msg = `📊 *Year 7 Mathematics Revision Results*\n🎓 Skilligent Hands Tutors\n━━━━━━━━━━━━━━━━\n📈 Overall: ${r.overall.percentage}% (${r.overall.correct}/${r.overall.total})\n\n📋 Topic Breakdown:\n`;
+            Object.entries(r.topics).forEach(([t,d])=> msg += `  ${d.percentage>=70?'✅':d.percentage<50?'⚠️':'📊'} ${t}: ${d.percentage}%\n`);
+            msg += `\n💪 Strengths: ${r.strengths.map(s=>s.topic).join(', ')||'Keep working'}\n⚠️ Improve: ${r.weaknesses.map(w=>w.topic).join(', ')||'None'}\n\n💡 Recommendations:\n`;
+            r.recommendations.forEach(rec=> msg += `  • ${rec.topic}: ${rec.rec}\n`);
+            msg += `━━━━━━━━━━━━━━━━\n📅 Christmas Term | Skilligent Hands Tutors`;
+            whatsappSubmitBtn.href = `https://wa.me/2348039402346?text=${encodeURIComponent(msg)}`;
+        }
+        window.sendToWhatsApp = function() { updateWhatsAppLink(); return true; };
+
+        // ==================== PDF GENERATION ====================
+        window.downloadPDFReport = function() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const r = state.results;
+            if(!r) return;
+            doc.setFontSize(18); doc.text('Year 7 Mathematics - Revision Report', 14, 20);
+            doc.setFontSize(12); doc.text('Skilligent Hands Tutors', 14, 30);
+            doc.text(`Date: ${new Date().toLocaleDateString()}`, 14, 38);
+            doc.text(`Overall Score: ${r.overall.percentage}% (${r.overall.correct}/${r.overall.total})`, 14, 48);
+            let y = 60;
+            doc.setFontSize(14); doc.text('Topic Breakdown', 14, y); y+=8;
+            Object.entries(r.topics).forEach(([t,d])=>{
+                doc.setFontSize(11);
+                doc.text(`${t}: ${d.percentage}% (${d.correct}/${d.total})`, 20, y);
+                y+=7;
+            });
+            y+=5;
+            doc.setFontSize(14); doc.text('Strengths',14,y); y+=8;
+            r.strengths.forEach(s=>{ doc.setFontSize(11); doc.text(`• ${s.topic} (${s.pct}%)`,20,y); y+=7; });
+            y+=3;
+            doc.setFontSize(14); doc.text('Areas to Improve',14,y); y+=8;
+            r.weaknesses.forEach(w=>{ doc.setFontSize(11); doc.text(`• ${w.topic} (${w.pct}%)`,20,y); y+=7; });
+            y+=5;
+            doc.setFontSize(14); doc.text('Recommendations',14,y); y+=8;
+            r.recommendations.forEach(rec=>{
+                doc.setFontSize(11);
+                const lines = doc.splitTextToSize(`${rec.topic}: ${rec.rec}`, 170);
+                doc.text(lines, 20, y);
+                y += lines.length*6 + 2;
+            });
+            doc.save('Maths_Revision_Report.pdf');
+        };
+
+        window.restartQuiz = function() {
+            state.quizStarted=false; state.currentIndex=0; state.overrideQuestion=null; state.answers={};
+            state.awaitingRetry=false; state.allAttempted=false; state.results=null;
+            welcomeCard.classList.remove('hidden'); progressCard.classList.add('hidden');
+            quizCard.classList.add('hidden'); completionCard.classList.add('hidden');
+            progressBar.style.width='0%'; progressText.textContent=''; streakIndicator.textContent='';
+            window.scrollTo({top:0,behavior:'smooth'});
+        };
+
+        window.scrollToRevision = ()=> {
+            $('#revisionNotesCard').scrollIntoView({behavior:'smooth'});
+            const first = document.querySelector('.accordion-header');
+            if(first && !first.classList.contains('open')) first.click();
+        };
+
+        buildAccordion();
+        progressCard.classList.add('hidden'); quizCard.classList.add('hidden'); completionCard.classList.add('hidden');
+        console.log('✅ LMS Ready | Skilligent Hands Tutors');
+    })();
+    </script>
+</body>
+</html>
